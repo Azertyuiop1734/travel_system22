@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <title>Diversion Voyage - Home</title>
+    <style>
+        .swiper-button-next, .swiper-button-prev {
+            color: white !important;
+            background: rgba(255, 255, 255, 0.1);
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50%;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 20px !important;
+            font-weight: bold;
+        }
+
+        .sand-section {
+            background-size: cover;
+            background-position: center;
+            padding-bottom: 60px;
+        }
+        .cardsSwiper { padding-bottom: 60px !important; padding-top: 20px !important; }
+        .star-rating { color: #facc15; font-size: 10px; }
+
+        .travel-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .travel-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .img-container { overflow: hidden; }
+        .img-container img { transition: transform 0.5s ease; }
+        .travel-card:hover .img-container img {
+            transform: scale(1.1);
+        }
+        .btn-hover-effect {
+            transition: all 0.3s ease;
+        }
+        .btn-hover-effect:hover {
+            background-color: #1a365d; 
+            letter-spacing: 1px;
+        }
+
+        .nav-scrolled {
+            background: rgba(0, 0, 0, 0.85) !important;
+            height: 70px !important;
+            backdrop-filter: blur(10px);
+        }
+        .nav-link-effect {
+            position: relative;
+        }
+        .nav-link-effect::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        .nav-link-effect:hover::after {
+            width: 100%;
+        }
+nav img {
+    height: 55px;            
+    padding: 6px 10px;         
+    background: white;        
+    border-radius: 20px;      
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+    transition: all 0.3s ease;
+}
+
+nav img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+    </style>
+</head>
+<body class="bg-gray-100 overflow-x-hidden">
+
+   <nav id="main-nav" class="backdrop-blur-md fixed w-full z-[60] top-0 text-white bg-black/20 border-b border-white/10 transition-all duration-300 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto px-4 w-full flex items-center justify-between">
+        <div class="flex items-center">
+            <img src="Sweet.jpg" alt="Logo" class="h-12 w-auto object-contain rounded-xl shadow-sm">
+        </div>
+
+        <div class="hidden lg:flex items-center h-full text-[11px] font-bold uppercase tracking-[0.15em]">
+            <a href="#" class="nav-link-effect px-4 py-2 transition text-blue-400">home</a>
+            <a href="#" class="nav-link-effect px-4 py-2 transition hover:text-blue-400">consular invitation</a>
+            <a href="#" class="nav-link-effect px-4 py-2 transition hover:text-blue-400">visa order</a>
+            <a href="#" class="nav-link-effect px-4 py-2 transition hover:text-blue-400">Create a trip</a>
+            <a href="#" class="nav-link-effect px-4 py-2 transition hover:text-blue-400">voyage organisé</a>
+            <a href="http://localhost/voyage/safari.php" class="ml-6 bg-blue-600 hover:bg-blue-700 px-6 py-2.5 rounded-full transition duration-300 shadow-lg shadow-blue-600/20">Contact us</a>
+        </div>
+
+        <div class="lg:hidden">
+            <button id="mobile-menu-button" class="w-11 h-11 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 transition-all">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="fixed top-0 right-0 h-screen w-[280px] bg-slate-900/95 backdrop-blur-2xl transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] z-[100] shadow-[-10px_0_40px_rgba(0,0,0,0.5)] flex flex-col border-l border-white/10">
+        
+        <div class="p-6 border-b border-white/10 flex items-center justify-between bg-white/5">
+            <span class="font-black tracking-tighter text-blue-500 text-xl">Sweet Travel</span>
+            <button id="close-menu" class="w-10 h-10 flex items-center justify-center rounded-full bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition-all">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <div class="flex-grow overflow-y-auto px-4 py-8 space-y-3">
+            <a href="#" class="flex items-center space-x-4 p-4 rounded-2xl bg-blue-600 text-white shadow-xl shadow-blue-600/30 transition-all">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="font-bold text-sm uppercase tracking-wide">Home</span>
+            </a>
+            
+            <a href="#" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-white/5 hover:text-blue-400 transition-all group">
+                <i class="fa-solid fa-file-contract text-lg group-hover:scale-110 transition-transform"></i>
+                <span class="font-medium text-sm uppercase tracking-wide">Consular Invitation</span>
+            </a>
+
+            <a href="#" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-white/5 hover:text-blue-400 transition-all group">
+                <i class="fa-solid fa-passport text-lg group-hover:scale-110 transition-transform"></i>
+                <span class="font-medium text-sm uppercase tracking-wide">Visa Order</span>
+            </a>
+
+            <a href="#" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-white/5 hover:text-blue-400 transition-all group">
+                <i class="fa-solid fa-map-location-dot text-lg group-hover:scale-110 transition-transform"></i>
+                <span class="font-medium text-sm uppercase tracking-wide">Create a Trip</span>
+            </a>
+
+            <a href="#" class="flex items-center space-x-4 p-4 rounded-2xl text-gray-300 hover:bg-white/5 hover:text-blue-400 transition-all group">
+                <i class="fa-solid fa-suitcase text-lg group-hover:scale-110 transition-transform"></i>
+                <span class="font-medium text-sm uppercase tracking-wide">Voyage Organise</span>
+            </a>
+        </div>
+
+        <div class="p-6 bg-black/20 border-t border-white/10">
+            <a href="http://localhost/voyage/safari.php" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-3 shadow-lg active:scale-95 transition-all">
+                <i class="fa-solid fa-paper-plane"></i>
+                Contact Us
+            </a>
+            <div class="flex justify-around mt-8 text-gray-400 text-xl">
+                <i class="fa-brands fa-facebook hover:text-blue-500 cursor-pointer transition-all"></i>
+                <i class="fa-brands fa-instagram hover:text-pink-500 cursor-pointer transition-all"></i>
+                <i class="fa-brands fa-whatsapp hover:text-green-500 cursor-pointer transition-all"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-[90] transition-all duration-500"></div>
+</nav>
+    <div class="swiper mySwiper w-full h-screen">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide relative">
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=1920" class="absolute inset-0 w-full h-full object-cover" alt="Hero 1">
+                <div class="absolute inset-0 bg-black/40"></div> 
+                <div class="relative h-full flex flex-col items-center justify-center text-center text-white px-4">
+                    <p class="uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4 flex items-center">
+                        <span class="mr-2">🌍</span> LA MEILLEURE AGENCE DE VOYAGE EN ALGÉRIE
+                    </p>
+                    <h1 class="text-5xl md:text-8xl font-bold mb-6">Vous Souhaitez Partir ?</h1>
+                    <p class="max-w-3xl text-sm md:text-lg text-gray-200 mb-10 leading-relaxed">
+                        Nous vous offrons une expérience de voyage unique avec des services variés et complets. ✈️✨
+                    </p>
+                    <a href="#" class="bg-[#1e3a8a] hover:bg-blue-800 text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-xl">
+                        Avec Diversion Voyage
+                    </a>
+                </div>
+            </div>
+
+            <div class="swiper-slide relative">
+                <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=1920" class="absolute inset-0 w-full h-full object-cover" alt="Hero 2">
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="relative h-full flex flex-col items-center justify-center text-center text-white px-4">
+                    <h1 class="text-5xl md:text-8xl font-bold mb-6">Explorez le Monde</h1>
+                    <p class="max-w-2xl text-lg mb-8 text-gray-200">Découvrez des destinations exoticues et créez des souvenirs inoubliables.</p>
+                    <a href="#" class="bg-white text-blue-900 px-8 py-4 rounded-full font-bold hover:bg-gray-200 transition">Découvrir nos offres</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide relative">
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1920" class="absolute inset-0 w-full h-full object-cover" alt="Hero 3">
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="relative h-full flex flex-col items-center justify-center text-center text-white px-4">
+                    <h1 class="text-5xl md:text-8xl font-bold mb-6">Aventure Infinie</h1>
+                    <p class="max-w-2xl text-lg mb-8 text-gray-200">Préparez-vous pour votre prochaine grande aventure avec nous.</p>
+                    <a href="#" class="bg-blue-600 text-white px-8 py-4 rounded-full font-bold hover:bg-blue-700 transition">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <section class="sand-section relative z-40">
+        <div class="max-w-[1440px] mx-auto px-4">
+            <div class="-mt-32 relative">
+                <div class="swiper cardsSwiper">
+                    <div class="swiper-wrapper">
+                        
+                        <div class="swiper-slide travel-card bg-white rounded-xl shadow-2xl flex flex-col h-full overflow-hidden">
+                            <div class="img-container relative h-56">
+                                <img src="https://cdn.al-ain.com/lg/images/2017/11/26/104-131936-most-beautiful-tourist-places-morocco_700x400.png" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">Promo</div>
+                            </div>
+                            <div class="p-5 flex-grow">
+                                <h3 class="font-bold text-[15px] text-gray-800 mb-2 leading-tight hover:text-blue-700 transition">Voyage Organisé Tunisie Hotel Golf r...</h3>
+                                <div class="star-rating mb-3">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <p class="text-pink-600 font-bold text-[11px] uppercase tracking-wider">🌸 Sousse Promo</p>
+                                    <span class="text-blue-900 font-black text-lg">350€</span>
+                                </div>
+                            </div>
+                            <div class="flex bg-[#1e3a8a]">
+                                <a href="#" class="btn-hover-effect w-[40%] text-center py-4 text-[11px] text-white font-bold uppercase border-r border-white/10">Détails</a>
+                                <a href="#" class="btn-hover-effect w-[60%] text-center py-4 text-[11px] text-white font-bold uppercase flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-calendar-check"></i> Réservez
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide travel-card bg-white rounded-xl shadow-2xl flex flex-col h-full overflow-hidden">
+                            <div class="img-container relative h-56">
+                                <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=600" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-5 flex-grow">
+                                <h3 class="font-bold text-[15px] text-gray-800 mb-2 leading-tight">Détente Totale au Bord de Mer</h3>
+                                <div class="star-rating mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="text-pink-600 font-bold text-[11px] uppercase tracking-wider">🌸 Hotel Golf Residence</p>
+                            </div>
+                            <div class="flex bg-[#1e3a8a]">
+                                <a href="#" class="btn-hover-effect w-[40%] text-center py-4 text-[11px] text-white font-bold uppercase border-r border-white/10">Détails</a>
+                                <a href="#" class="btn-hover-effect w-[60%] text-center py-4 text-[11px] text-white font-bold uppercase">Réservez</a>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide travel-card bg-white rounded-xl shadow-2xl flex flex-col h-full overflow-hidden">
+                            <div class="img-container relative h-56">
+                                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600" class="w-full h-full object-cover">
+                                <div class="absolute top-4 left-4 bg-yellow-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase italic">Luxe</div>
+                            </div>
+                            <div class="p-5 flex-grow">
+                                <h3 class="font-bold text-[15px] text-gray-800 mb-2 leading-tight">❤️ Séjour de Rêve à Dubai</h3>
+                                <div class="star-rating mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="text-gray-500 text-xs line-clamp-2 leading-relaxed">Vols + Hôtel 4★ Riviera. Une expérience inoubliable au coeur des émirats.</p>
+                            </div>
+                            <div class="flex bg-[#1e3a8a]">
+                                <a href="#" class="btn-hover-effect w-[40%] text-center py-4 text-[11px] text-white font-bold uppercase border-r border-white/10">Détails</a>
+                                <a href="#" class="btn-hover-effect w-[60%] text-center py-4 text-[11px] text-white font-bold uppercase">Réservez</a>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide travel-card bg-white rounded-xl shadow-2xl flex flex-col h-full overflow-hidden">
+                            <div class="img-container relative h-56">
+                                <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=600" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-5 flex-grow">
+                                <h3 class="font-bold text-[15px] text-gray-800 mb-2 leading-tight">🎈 Évasion Magique en Turquie</h3>
+                                <div class="star-rating mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="text-pink-600 font-bold text-[11px] uppercase">🕌 Istanbul & Culture</p>
+                            </div>
+                            <div class="flex bg-[#1e3a8a]">
+                                <a href="#" class="btn-hover-effect w-[40%] text-center py-4 text-[11px] text-white font-bold uppercase border-r border-white/10">Détails</a>
+                                <a href="#" class="btn-hover-effect w-[60%] text-center py-4 text-[11px] text-white font-bold uppercase">Réservez</a>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide travel-card bg-white rounded-xl shadow-2xl flex flex-col h-full overflow-hidden">
+                            <div class="img-container relative h-56">
+                                <img src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?q=80&w=600" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-5 flex-grow">
+                                <h3 class="font-bold text-[15px] text-gray-800 mb-2 leading-tight">🌵 Aventure au Sahara Algérien</h3>
+                                <div class="star-rating mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="text-pink-600 font-bold text-[11px] uppercase">🐪 Djanet Tassili</p>
+                            </div>
+                            <div class="flex bg-[#1e3a8a]">
+                                <a href="#" class="btn-hover-effect w-[40%] text-center py-4 text-[11px] text-white font-bold uppercase border-r border-white/10">Détails</a>
+                                <a href="#" class="btn-hover-effect w-[60%] text-center py-4 text-[11px] text-white font-bold uppercase">Réservez</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+   <section class="py-20 bg-gray-50/50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <p class="uppercase tracking-[0.3em] text-blue-600 text-[10px] font-black mb-2 opacity-80">— NOS SERVICES —</p>
+            <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Nos Services les Plus Populaires</h2>
+            <div class="h-1 w-16 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="flex-grow text-left order-2 md:order-1">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Réservation d'hôtels</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Nous vous offrons les meilleures options d'hébergement dans des hôtels soigneusement sélectionnés, garantissant confort et luxe.</p>
+                </div>
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl order-1 md:order-2 border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-hotel"></i>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Paiement en ligne</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Rapidité dans le paiement de vos voyages ou de vos études universitaires grâce à notre service en ligne disponible.</p>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="flex-grow text-left order-2 md:order-1">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Tours autour du monde</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Découvrez les plus belles destinations touristiques à travers le monde avec des circuits organisés et uniques.</p>
+                </div>
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl order-1 md:order-2 border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Demande de visa</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Services de demande de visa rapides et faciles pour obtenir des visas pour diverses destinations mondiales.</p>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="flex-grow text-left order-2 md:order-1">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Guides de voyage</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Nous fournissons des guides de voyage professionnels pour vous accompagner tout au long de votre voyage.</p>
+                </div>
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl order-1 md:order-2 border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-plane-up"></i>
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Voyages personnalisés</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Profitez de plans de voyage adaptés à vos besoins spécifiques avec une organisation complète.</p>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="flex-grow text-left order-2 md:order-1">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Réservation de voitures</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Nous proposons des services de location de voitures avec les derniers modèles pour tous vos besoins.</p>
+                </div>
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl order-1 md:order-2 border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-suitcase-rolling"></i>
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Voyages organisés</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Explorez le monde avec des voyages de groupe soigneusement organisés qui vous offrent confort.</p>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="flex-grow text-left order-2 md:order-1">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Traitement des demandes</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Nous vous aidons à traiter vos demandes de visa facilement et professionnellement pour gagner du temps.</p>
+                </div>
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl order-1 md:order-2 border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Assurance voyage</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors ">Profitez de voyages sûrs avec des services d'assurance qui vous couvrent partout dans le monde.</p>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="flex-grow text-left order-2 md:order-1">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Billets d'avion</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Nous proposons des services de réservation de billets d'avion aux meilleurs prix du marché.</p>
+                </div>
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl order-1 md:order-2 border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+            </div>
+
+            <div class="group bg-white p-6 rounded-2xl border border-blue-900/5 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+                <div class="w-12 h-12 flex-shrink-0 bg-blue-50 rounded-xl flex items-center justify-center text-blue-900 text-xl border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fa-solid fa-users-rectangle"></i>
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Organisation de conférences</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed transition-colors">Services complets pour l'organisation de conférences avec le plus haut niveau de professionnalisme.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            loop: true,
+            effect: "fade",
+            fadeEffect: { crossFade: true },
+            autoplay: { delay: 5000, disableOnInteraction: false },
+            navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+        });
+
+        new Swiper(".cardsSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 25,
+            loop: true,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+                dynamicBullets: true,
+            },
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: true,
+            },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+                1280: { slidesPerView: 4 }
+            }
+        });
+
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const closeBtn = document.getElementById('close-menu');
+        const overlay = document.getElementById('overlay');
+        const nav = document.getElementById('main-nav');
+
+        function toggleMenu() {
+            menu.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        btn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
